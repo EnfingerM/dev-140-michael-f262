@@ -1,97 +1,158 @@
-/* =====================================
-   1. LEARNING JOURNEY BUTTON TOGGLE
-====================================== */
-const messageButton = document.getElementById("message-button");
-const learningMessage = document.getElementById("learning-message");
+/* ==========================================================================
+   Portfolio Interactive Behaviors & Accessibility Helpers
+   ========================================================================== */
 
-const goalMessages = [
-  "My goal is to build accessible, responsive web applications while growing my foundation in IT and systems.",
-  "I am practicing clean HTML, modern CSS layouts, and interactive JavaScript for my capstone portfolio.",
-  "Click again anytime to cycle through my learning goals!"
-];
+document.addEventListener("DOMContentLoaded", () => {
+  initDetailsPanels();
+  initContactForm();
+  initNavActiveState();
+});
 
-let messageIndex = 0;
+/**
+ * Toggles any [data-target] button's matching panel and updates ARIA state.
+ * Expected markup example:
+ *   <button type="button" data-target="project-1-details" aria-expanded="false">Details</button>
+ *   <div id="project-1-details" class="details-panel" hidden>...</div>
+ */
+function initDetailsPanels() {
+  const toggles = document.querySelectorAll("[data-target]");
 
-if (messageButton && learningMessage) {
-  messageButton.addEventListener("click", () => {
-    learningMessage.textContent = goalMessages[messageIndex];
-    messageIndex = (messageIndex + 1) % goalMessages.length;
+  toggles.forEach((button) => {
+    const targetId = button.getAttribute("data-target");
+    const panel = targetId ? document.getElementById(targetId) : null;
+    if (!panel) return;
+
+    const isInitiallyOpen = !panel.hasAttribute("hidden");
+    button.setAttribute("aria-expanded", String(isInitiallyOpen));
+
+    button.addEventListener("click", () => {
+      const willExpand = panel.hasAttribute("hidden");
+      if (willExpand) {
+        panel.removeAttribute("hidden");
+      } else {
+        panel.setAttribute("hidden", "");
+      }
+      button.setAttribute("aria-expanded", String(willExpand));
+    });
   });
 }
 
-/* =====================================
-   2. LIVE COLOR PREVIEW
-====================================== */
-const colorInput = document.getElementById("color-input");
-const colorPreview = document.getElementById("color-preview");
-const colorHelp = document.getElementById("color-help");
+/**
+ * Validates required fields on #contact-form (if present) and displays
+ * accessible field errors (.error-msg) plus a .status-banner message.
+ */
+function initContactForm() {
+  const form = document.getElementById("contact-form");
+  if (!form) return;
 
-const DEFAULT_PREVIEW_BG = "#17324d";
-const DEFAULT_HELP_TEXT = "The preview changes color as you type a valid CSS color.";
+  const statusBanner =
+    form.querySelector(".status-banner") || createStatusBanner(form);
 
-function isValidCssColor(value) {
-  if (!value) return false;
-  return typeof CSS !== "undefined" && typeof CSS.supports === "function"
-    ? CSS.supports("color", value)
-    : false;
-}
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-function getContrastingTextColor(bgColor) {
-  const probe = document.createElement("span");
-  probe.style.color = bgColor;
-  probe.style.display = "none";
-  document.body.appendChild(probe);
+    const fields = Array.from(
+      form.querySelectorAll("input[required], textarea[required]")
+    );
+    let firstInvalidField = null;
+    let isValid = true;
 
-  const computed = getComputedStyle(probe).color;
-  probe.remove();
+    fields.forEach((field) => {
+      const errorEl = findErrorElement(field);
+      const value = field.value.trim();
+      let message = "";
 
-  const match = computed.match(/\d+(\.\d+)?/g);
-  if (!match || match.length < 3) return "#ffffff";
+      if (!value) {
+        message = "This field is required.";
+      } else if (field.type === "email" && !isValidEmail(value)) {
+        message = "Please enter a valid email address.";
+      }
 
-  const [r, g, b] = match.map(Number);
-  // Relative luminance check to keep preview text readable on light or dark colors
-  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return luminance > 0.55 ? "#0f172a" : "#ffffff";
-}
+      if (message) {
+        isValid = false;
+        field.setAttribute("aria-invalid", "true");
+        if (errorEl) errorEl.textContent = message;
+        if (!firstInvalidField) firstInvalidField = field;
+      } else {
+        field.removeAttribute("aria-invalid");
+        if (errorEl) errorEl.textContent = "";
+      }
+    });
 
-if (colorInput && colorPreview) {
-  colorInput.addEventListener("input", () => {
-    const rawValue = colorInput.value.trim();
-
-    if (!rawValue) {
-      colorPreview.style.backgroundColor = DEFAULT_PREVIEW_BG;
-      colorPreview.style.color = "#ffffff";
-      if (colorHelp) colorHelp.textContent = DEFAULT_HELP_TEXT;
+    if (!isValid) {
+      statusBanner.className = "status-banner";
+      statusBanner.setAttribute("role", "alert");
+      statusBanner.textContent = "Please fix the highlighted fields above.";
+      if (firstInvalidField) firstInvalidField.focus();
       return;
     }
 
-    if (isValidCssColor(rawValue)) {
-      colorPreview.style.backgroundColor = rawValue;
-      colorPreview.style.color = getContrastingTextColor(rawValue);
-      if (colorHelp) {
-        colorHelp.textContent = `Preview updated to "${rawValue}".`;
-      }
-    } else if (colorHelp) {
-      colorHelp.textContent = `"${rawValue}" isn't a recognized CSS color yet—try a name like teal or a hex code like #0f766e.`;
+    statusBanner.className = "status-banner success";
+    statusBanner.setAttribute("role", "status");
+    statusBanner.textContent =
+      "Thanks for reaching out! Your message has been validated.";
+    form.reset();
+  });
+
+  // Clear invalid state as the user edits a field
+  form.addEventListener("input", (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) {
+      return;
+    }
+    if (target.getAttribute("aria-invalid") === "true") {
+      target.removeAttribute("aria-invalid");
+      const errorEl = findErrorElement(target);
+      if (errorEl) errorEl.textContent = "";
     }
   });
 }
 
-/* =====================================
-   3. ACTIVE NAVIGATION LINK HIGHLIGHT
-====================================== */
-const navLinks = document.querySelectorAll("nav a");
-const currentPage = window.location.pathname.split("/").pop() || "index.html";
+/**
+ * Marks the current navigation link inside nav[aria-label="Main navigation"]
+ * with aria-current="page" when its href matches the active document.
+ */
+function initNavActiveState() {
+  const navLinks = document.querySelectorAll('nav[aria-label="Main navigation"] a[href]');
+  if (!navLinks.length) return;
 
-navLinks.forEach((link) => {
-  const href = link.getAttribute("href");
-  const isHomeMatch =
-    (href === "" || href === "index.html") &&
-    (currentPage === "" || currentPage === "index.html");
+  const currentFile =
+    window.location.pathname.split("/").pop() || "index.html";
 
-  if (href === currentPage || isHomeMatch) {
-    link.setAttribute("aria-current", "page");
-  } else {
-    link.removeAttribute("aria-current");
+  navLinks.forEach((link) => {
+    const href = link.getAttribute("href");
+    if (!href || href.startsWith("#")) return;
+
+    const targetFile = href.split("/").pop();
+    if (targetFile === currentFile) {
+      link.setAttribute("aria-current", "page");
+    }
+  });
+}
+
+function findErrorElement(field) {
+  const describedBy = field.getAttribute("aria-describedby");
+  if (describedBy) {
+    const ids = describedBy.split(/\s+/);
+    for (const id of ids) {
+      const candidate = document.getElementById(id);
+      if (candidate && candidate.classList.contains("error-msg")) {
+        return candidate;
+      }
+    }
   }
-});
+  const next = field.nextElementSibling;
+  return next && next.classList.contains("error-msg") ? next : null;
+}
+
+function createStatusBanner(form) {
+  const banner = document.createElement("div");
+  banner.className = "status-banner";
+  banner.setAttribute("aria-live", "polite");
+  form.appendChild(banner);
+  return banner;
+}
+
+function isValidEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
