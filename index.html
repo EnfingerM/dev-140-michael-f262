@@ -1,222 +1,351 @@
-<!DOCTYPE html>
+<!DOCTYPE html> 
+<!-- A sleeping dragon dreams of the world they wish they could change. -->
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-
-  <meta name="description"
-        content="Personal portfolio built to specs for Capstone.">
-
-  <title>Home | My Portfolio</title>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect"
-        href="https://fonts.googleapis.com">
-
-  <link rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@400;600;700&display=swap"
-    rel="stylesheet">
-
-  <!-- External CSS -->
-  <link rel="stylesheet" href="style (1).css">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+<body>
+	 <style>
+    : root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --primary: #1d4ed8;
+      --focus-ring: #f59e0b;
+      --error: #b91c1c;
+      --success: #15803d;
+      --border: #94a3b8;
+    }
 
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); max-width: 720px; margin: 0 auto; padding: 2rem 1rem; line-height: 1.5; }
+    section { background: var(--surface); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 1.5rem; }
+    h2 { margin-top: 0; }
+
+    /* High-contrast keyboard focus ring for ALL interactive elements */
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Skip link for keyboard users */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+      z-index: 100;
+    }
+
+    button {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button:hover { background: #1e40af; }
+
+    .details-panel {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      border-radius: 4px;
+    }
+
+    /* Form Styles */
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+    input, textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    input[aria-invalid="true"], textarea[aria-invalid="true"] {
+      border: 2px solid var(--error);
+      background: #fef2f2;
+    }
+    .error-msg {
+      color: var(--error);
+      font-size: 0.9rem;
+      font-weight: 500;
+      min-height: 1.3rem;
+      display: block;
+      margin-top: 0.25rem;
+    }
+    .status-banner {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .status-banner.success {
+      background: #dcfce7;
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+  </style>
+</head>
 <body>
 
-  <!-- Accessible Skip Link -->
-  <a href="#main-content" class="skip-link">
-    Skip to Content
-  </a>
+  <!-- Keyboard Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Header and Navigation -->
-  <header>
-    <nav aria-label="Main navigation">
-
-      <div class="logo">
-        My Portfolio
-      </div>
-
-      <ul>
-        <li>
-          <a href="" aria-current="page">
-            Home
-          </a>
-        </li>
-
-        <li>
-          <a href="projects.html">
-            Projects
-          </a>
-        </li>
-
-        <li>
-          <a href="about.html">
-            About & Contact
-          </a>
-        </li>
-      </ul>
-
-    </nav>
-  </header>
-
-  <!-- Main Content -->
   <main id="main-content">
+    <!-- =========================================================
+         1. DOM INTERACTION: Keyboard-Accessible Show/Hide Section
+         ========================================================= -->
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading">1. Project Details (DOM Interaction)</h2>
+      <p>Use <strong>Tab</strong> to focus the button and <strong>Enter</strong> or <strong>Space</strong> to toggle details.</p>
 
-    <!-- Welcome Section -->
-    <section class="hero">
+      <!-- Native <button> automatically supports Enter and Space keys -->
+      <button type="button" id="toggle-btn" aria-expanded="false" aria-controls="details-box">
+        Show Details
+      </button>
 
-      <h1>Welcome to My Portfolio</h1>
-
-      <p>
-       I am Michael. What we have here, well..Let's take a closer look, shall we?
-      </p>
-
-      <a href="https://codecraftworks.dev/web/GyDZ9yq0w7QxZakOWkws/?v=7477" class="button">
-        OLD PORTFOLIO
-      </a>
-
-    </section>
-
-    <!-- About My Journey -->
-    <section class="container">
-
-      <h2>About My Journey</h2>
-
-      <p>
-        
-      </p>
-
-    </section>
-
-    <!-- Responsive Project Grid -->
-    <section class="container">
-
-      <h2>What I'm Working On</h2>
-
-      <p>
-        
-      </p>
-
-      <div class="project-grid">
-
-        <!-- Card 1 -->
-        <article class="card">
-
-          <h3>Web Development</h3>
-
-          <p>
-           
-          </p>
-
-        </article>
-
-        <!-- Card 2 -->
-        <article class="card">
-
-          <h3>Information Technology</h3>
-
-          <p>
-           
-          </p>
-
-        </article>
-
-        <!-- Card 3 -->
-        <article class="card">
-
-          <h3>My Future?</h3>
-
-          <p>
-            My ultimate goal would be to complete the Associate's Degree and then at some point to pursue a career in CyberSecurity.
-          </p>
-
-        </article>
-
+      <div id="details-box" class="details-panel" hidden>
+        <p><strong>Project Overview:</strong> Built with semantic HTML, CSS custom properties, and vanilla JavaScript DOM APIs.</p>
       </div>
-
     </section>
 
-    <!-- Career Goals -->
-    <section class="container" id="about-me">
+    <!-- =========================================================
+         2. FORM VALIDATION: Accessible Errors & Focus Management
+         ========================================================= -->
+    <section aria-labelledby="contact-heading">
+      <h2 id="contact-heading">2. Contact Me (Form Validation)</h2>
 
-      <h2>My Career Goals</h2>
-
-      <p>
-        
-      </p>
-
-    </section>
-
-    <!-- =====================================
-         JAVASCRIPT INTERACTIVITY SECTION
-    ====================================== -->
-
-    <section class="container" id="interactive-section">
-
-      <h2>My Interactive Portfolio</h2>
-
-      <p>
-        I added these features to practice JavaScript
-        and make my website more interactive.
-      </p>
-
-      <!-- Feature 1: Button Changes Content -->
-      <div class=" card interactive-card">
-
-        <h3>My Learning Journey</h3>
-
-        <p id="learning-message" aria-live="polite">
-          Click the button to learn more about my goals.
-        </p>
-
-        <button type="button"
-                id="message-button"
-                class="button">
-          Show My Goal
-        </button>
-
-      </div>
-
-      <!-- Feature 2: Live Style Change -->
-      <div class="card interactive-card">
-
-        <h3>Customize a Preview</h3>
-
-        <label for="color-input">
-          Enter a color
-          (example: blue or #17324d):
-        </label>
-
-        <input
-          type="text"
-          id="color-input"
-          placeholder="Try teal, blue, or purple"
-          aria-describedby="color-help">
-
-        <p id="color-help">
-          The preview changes color as you type
-          a valid CSS color.
-        </p>
-
-        <div id="color-preview">
-          My Portfolio Preview
+      <form id="contact-form" novalidate>
+        <div class="form-group">
+          <label for="name">Name (required)</label>
+          <input type="text" id="name" name="name" required aria-describedby="name-error" />
+          <span id="name-error" class="error-msg" aria-live="polite"></span>
         </div>
 
-        <!-- Footer -->
+        <div class="form-group">
+          <label for="email">Email (required)</label>
+          <input type="email" id="email" name="email" required aria-describedby="email-error" />
+          <span id="email-error" class="error-msg" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message (required)</label>
+          <textarea id="message" name="message" rows="3" required aria-describedby="message-error"></textarea>
+          <span id="message-error" class="error-msg" aria-live="polite"></span>
+        </div>
+
+        <button type="submit">Send Message</button>
+        <div id="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- =========================================================
+         3. API FETCH: Live Weather with Keyboard Refresh
+         ========================================================= -->
+    <section aria-labelledby="weather-heading">
+      <h2 id="weather-heading">3. Local Weather (API Fetch)</h2>
+      <div id="weather-box" aria-live="polite">Loading weather...</div>
+      <button type="button" id="refresh-weather-btn" style="margin-top: 0.75rem;">
+        Refresh Weather
+      </button>
+    </section>
+  </main>
+
+  <script>
+    /* ========================================================================
+       1. DOM INTERACTION: Show/Hide Toggle
+       ======================================================================== */
+    const toggleBtn = document.querySelector('#toggle-btn');
+    const detailsBox = document.querySelector('#details-box');
+
+    toggleBtn.addEventListener('click', () => {
+      const isHidden = detailsBox.hasAttribute('hidden');
+
+      if (isHidden) {
+        detailsBox.removeAttribute('hidden');
+        toggleBtn.textContent = 'Hide Details';
+        toggleBtn.setAttribute('aria-expanded', 'true');
+      } else {
+        detailsBox.setAttribute('hidden', '');
+        toggleBtn.textContent = 'Show Details';
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    /* ========================================================================
+       2. FORM VALIDATION: Accessible DOM Errors & Live Clearing
+       ======================================================================== */
+    const contactForm = document.querySelector('#contact-form');
+    const formStatus = document.querySelector('#form-status');
+    const fields = [
+      { input: document.querySelector('#name'), errorEl: document.querySelector('#name-error'), label: 'Name' },
+      { input: document.querySelector('#email'), errorEl: document.querySelector('#email-error'), label: 'Email' },
+      { input: document.querySelector('#message'), errorEl: document.querySelector('#message-error'), label: 'Message' }
+    ];
+
+    function validateField({ input, errorEl, label }) {
+      const value = input.value.trim();
+      let errorMessage = '';
+
+      if (!value) {
+        errorMessage = `${label} is required.`;
+      } else if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        errorMessage = 'Please enter a valid email address (e.g., name@example.com).';
+      }
+
+      if (errorMessage) {
+        errorEl.textContent = errorMessage;
+        input.setAttribute('aria-invalid', 'true');
+        return false;
+      } else {
+        errorEl.textContent = '';
+        input.removeAttribute('aria-invalid');
+        return true;
+      }
+    }
+
+    // Clear error automatically as the user types a valid correction
+    fields.forEach((field) => {
+      field.input.addEventListener('input', () => {
+        if (field.input.getAttribute('aria-invalid') === 'true') {
+          validateField(field);
+        }
+      });
+    });
+
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      formStatus.textContent = '';
+      formStatus.className = '';
+
+      let isFormValid = true;
+      let firstInvalidInput = null;
+
+      fields.forEach((field) => {
+        const valid = validateField(field);
+        if (!valid) {
+          isFormValid = false;
+          if (!firstInvalidInput) firstInvalidInput = field.input;
+        }
+      });
+
+      // Automatically move keyboard focus to the first invalid field
+      if (!isFormValid) {
+        firstInvalidInput.focus();
+        return;
+      }
+
+      formStatus.textContent = 'Success! Your message has been sent.';
+      formStatus.className = 'status-banner success';
+      contactForm.reset();
+    });
+
+    /* ========================================================================
+       3. API FETCH: Open-Meteo Live Weather with Error Handling
+       ======================================================================== */
+    const weatherBox = document.querySelector('#weather-box');
+    const refreshWeatherBtn = document.querySelector('#refresh-weather-btn');
+
+    const lat = 30.47;
+    const lon = -87.24;
+    const weatherUrl = `https://open-meteo.com{lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph`;
+
+    function getWeatherDescription(code) {
+      if (code === 0) return 'Clear sky';
+      if (code <= 3) return 'Partly cloudy';
+      if (code <= 48) return 'Foggy';
+      if (code <= 67) return 'Rainy';
+      if (code <= 77) return 'Snowy';
+      if (code <= 82) return 'Rain showers';
+      return 'Thunderstorms';
+    }
+
+    async function loadWeather() {
+      weatherBox.textContent = 'Updating weather...';
+      try {
+        const response = await fetch(weatherUrl);
+        if (!response.ok) {
+          throw new Error(`HTTP Error: ${response.status}`);
+        }
+
+        const data = await response.json();
+        const current = data.current;
+        const condition = getWeatherDescription(current.weather_code);
+
+        weatherBox.innerHTML = `
+          <p style="margin: 0;">
+            <strong>${Math.round(current.temperature_2m)}°F</strong> — ${condition}<br>
+            <small>Wind: ${Math.round(current.wind_speed_10m)} mph</small>
+          </p>
+        `;
+      } catch (error) {
+        weatherBox.innerHTML = `
+          <p role="alert" style="color: #b91c1c; margin: 0;">
+            Unable to load weather right now (${error.message}).
+          </p>
+        `;
+      }
+    }
+
+    // Keyboard-accessible refresh button (works with Enter and Space)
+    refreshWeatherBtn.addEventListener('click', loadWeather);
+
+    // Load weather on initial page load
+    loadWeather();
+  </script>
+ <header>
+  <div id="page-title">
+    <h1>My Portfolio</h1>
+  </div>
+  <nav aria-label="Main navigation">
+         <div class="container" id="container">
+        <div class="box bg-primary color-light"><a href="bio.html">About</a></div>
+      </div>
+<div class="container" id="container"> <div class="box"><a href="Skeleton2.html">Projects</a></div></div>
+  </nav>
+</header> 
+<!-- A noble man will never seek to harm a sleeping dragon. -->
+		<h2> NEED TO CONTACT ME? </h2>
+        <div class="card-grid">
+              <strong><ul>
+      <li>Michael Enfinger</li>
+      <li>Phone: (123) 456-7890</li>
+      <li>Email: enfingerm322@gmail.com</li></ul></strong>
+      <li> <strong><a href="http://linkedin.com/in/michael-enfinger-0105b719b/" target="_blank">LinkedIn Profile</a></strong></li>
+    </div>
+    <!-- A sleeping dragon is a dangerous dragon. -->
+<br/><br/>
+  <div class="content-card">
+    <img class="image"  src="https://projects.codecraftworks.com/web/GyDZ9yq0w7QxZakOWkws/assets/profile pic.jpg" size="auto" alt="picture of page creator"/>
+    <br/><br/><br/><br/>
+    <img class ="wave" src="wave.jpg" alt="blue wave" size"auto">
+  <main>
+    <div id="p">
+    <p>WELCOME TO THE SHOW!</p>
+    </div>
+  </main>
+
   <footer>
-    <p>Personal Portfolio | 2026</p>
+    <h3>&copy; 2026 AveryCorvus</h3>
   </footer>
-
-  <!-- External JavaScript File -->
-  <script src="script.js" defer></script>
-
 </body>
 </html>
